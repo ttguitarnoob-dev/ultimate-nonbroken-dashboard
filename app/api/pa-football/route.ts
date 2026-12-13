@@ -2,6 +2,27 @@ import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/app/lib/db";
 
+// ============================================================
+// CORS CONFIGURATION
+// ============================================================
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+};
+
+// ============================================================
+// OPTIONS - CORS PREFLIGHT
+// ============================================================
+
+export async function OPTIONS() {
+return new Response(null, {
+status: 204,
+headers: corsHeaders,
+});
+}
+
 // GET /pa-football
 // Returns the currently selected game, if one exists.
 
