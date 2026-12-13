@@ -148,3 +148,9 @@ model PurchaseRequst {
   createdAt      DateTime     @default(now())
   hazelRewardsId Int
 }
+
+model PaFootball {
+  id         String   @id @default("broncos-dad-gift")
+  game       Json
+  selectedAt DateTime @default(now())
+}
