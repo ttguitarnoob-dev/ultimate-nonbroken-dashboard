@@ -496,3 +496,27 @@ export async function approvePurchaseRequest(id: number) {
     throw new Error('Unable to approve purchase request');
   }
 }
+
+export interface BusinessInquiry {
+  id: number
+  businessName: string
+  contactName: string
+  phone: string
+  email: string
+  message: string
+  createdAt: Date
+}
+
+export async function getBusinessInquiries(): Promise<BusinessInquiry[]> {
+  try {
+    const inquiries = await prisma.businessInquiry.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+    })
+    return inquiries
+  } catch (error) {
+    console.error('Failed to fetch business inquiries:', error)
+    throw new Error('Failed to fetch business inquiries.')
+  }
+}
